@@ -1,0 +1,2 @@
+# Synthetic token for a Gitleaks CI test. No account or permissions.
+github_token = "ghp_7KmQ2wXt9ZpL4vNc8BjD3sRh6UyF5aGe1MoW"
