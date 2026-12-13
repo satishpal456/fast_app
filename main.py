@@ -1,12 +1,18 @@
-from fastapi import FastAPI, Depends, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from database import engine, get_db, Base
+from database import Base, engine, get_db
 from invoices import router as invoice_router
 from models import Order, Product
-from schemas import OrderCreate, OrderUpdate, OrderResponse
-from schemas import ProductCreate, ProductUpdate, ProductResponse
+from schemas import (
+    OrderCreate,
+    OrderResponse,
+    OrderUpdate,
+    ProductCreate,
+    ProductResponse,
+    ProductUpdate,
+)
 
 Base.metadata.create_all(bind=engine)
 

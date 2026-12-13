@@ -1,7 +1,7 @@
-from decimal import Decimal
 from datetime import datetime
+from decimal import Decimal
 
-from sqlalchemy import ForeignKey, String, Float, DateTime, Text
+from sqlalchemy import DateTime, Float, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
