@@ -36,7 +36,9 @@ class OrderCreate(BaseModel):
     quantity: int = Field(gt=0)
 
 
-class OrderUpdate(OrderCreate):
+class OrderUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     product_id: int | None = Field(default=None, gt=0)
     quantity: int | None = Field(default=None, gt=0)
 

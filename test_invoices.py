@@ -32,12 +32,13 @@ class InvoiceTests(unittest.TestCase):
         self.client.post("/orders", json={"product_id": 1, "quantity": 2}).raise_for_status()
 
     def test_strategies(self):
-        for kind, fields, expected in [
+        cases: list[tuple[str, dict[str, object], str]] = [
             ("rental", {"days": 3}, "61.50"),
             ("reserve", {"amount": "5.50"}, "5.50"),
             ("credit", {"amount": 2}, "-2.00"),
             ("debit", {"amount": 2}, "2.00"),
-        ]:
+        ]
+        for kind, fields, expected in cases:
             response = self.client.post("/invoices", json={
                 "order_id": 1, "invoice_type": kind, **fields
             })
@@ -52,11 +53,12 @@ class InvoiceTests(unittest.TestCase):
         self.assertEqual(self.client.delete("/orders/1").status_code, 409)
 
     def test_invalid_requests(self):
-        for kind, fields in [
+        cases: list[tuple[str, dict[str, object]]] = [
             ("rental", {"days": 0}), ("reserve", {"amount": -1}),
             ("credit", {"amount": "1.001"}), ("debit", {"amount": 2, "days": 1}),
             ("unknown", {}), ("rental", {}),
-        ]:
+        ]
+        for kind, fields in cases:
             response = self.client.post("/invoices", json={
                 "order_id": 1, "invoice_type": kind, **fields
             })
